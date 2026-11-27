@@ -1,7 +1,7 @@
 # Reconstruction of APT Scope
 
 **Iqra Ilyas · MS Cybersecurity · FAST NUCES Islamabad**  
-Applied Information Security · Reports-only Scenario 1 reconstruction · Evidence dated 18 November 2026
+Applied Information Security · Evidence dated 18 November 2026
 
 This repository documents an **approximate reconstruction** of APT-Scope's reports-only graph link-prediction experiment. It preserves the observed Neo4j GDS results, provides an executable evidence audit, and compares them with the paper's Scenario 1.
 
