@@ -1,0 +1,24 @@
+{
+  "s1": {
+    "scenario": "s1",
+    "model": "LR",
+    "runs": 5,
+    "validation_mean": 0.7637396057877107,
+    "validation_sd": 0.01555971793068437,
+    "test_mean": 0.7673246563389062,
+    "test_sd": 0.019879482829645512,
+    "test_min": 0.7412344151535779,
+    "test_max": 0.796089685404216
+  },
+  "s2_combined": {
+    "scenario": "s2_combined",
+    "model": "LR",
+    "runs": 5,
+    "validation_mean": 0.7629477900230505,
+    "validation_sd": 0.015596190468829813,
+    "test_mean": 0.7672580429315459,
+    "test_sd": 0.020055663158560187,
+    "test_min": 0.7426728306239719,
+    "test_max": 0.7983937250234715
+  }
+}

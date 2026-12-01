@@ -1,110 +1,91 @@
 # Reconstruction of APT Scope
 
 **Iqra Ilyas · MS Cybersecurity · FAST NUCES Islamabad**  
-Applied Information Security · Evidence dated 18 November 2026
+Applied Information Security · Scenario 1 and enriched Scenario 2 · Updated 1 December 2026
 
-This repository documents an **approximate reconstruction** of APT-Scope's reports-only graph link-prediction experiment. It preserves the observed Neo4j GDS results, provides an executable evidence audit, and compares them with the paper's Scenario 1.
+This project reconstructs APT-Scope's report-to-APT-group link-prediction task using Neo4j Graph Data Science, FastRP embeddings, and logistic regression (LR), random forest (RF), and multilayer perceptron (MLP).
 
-**Status:** three native GDS models completed in the original Windows environment. Offline evidence checks pass. The newly packaged replay runner has been plan-checked and unit-tested, but has **not** been run against Neo4j in this packaging environment. The original database, complete preprocessing scripts and raw dataset are not included, so this is not a one-command reproduction from raw reports.
+**Completed:** baseline and six-source enriched graphs, three models per scenario, and a five-seed comparison comprising 30 training runs. Original exported results and configurations are included. This is an adapted reconstruction; it is not an exact reproduction of the authors' complete graph and feature pipeline.
 
-## Start here: reviewer guide
+## Reviewer starting points
 
-1. Read the [primary analysis and comparison](analysis/RESULTS.md).
-2. Inspect the [preserved evidence](evidence/original/) and [full reconstruction audit](docs/RECONSTRUCTION_AUDIT.md).
-3. Run `python src/audit_results.py` to verify the exported numbers without Neo4j.
-4. Review [methodology and configuration](docs/METHODOLOGY.md), [reproduction instructions](docs/REPRODUCING.md), and [limitations](docs/LIMITATIONS.md).
+1. [Results and interpretation](analysis/SCENARIO_COMPARISON.md): published results, measured results, and five-seed variability.
+2. [Scenario 2 implementation and reproduction guide](docs/SCENARIO2.md): enrichment, graph schema, configuration, and commands.
+3. [Original 30-run evidence](evidence/multiseed/): every run's metrics, embedding settings, split settings, and model parameters.
+4. [Code](src/): offline audits, graph export, baseline replay, and multi-seed replay.
+5. [Proposed STIX extension](docs/FUTURE_WORK.md): future entity-versus-relation classification study, separate from completed link prediction.
 
-A short [reviewer checklist](docs/REVIEWER_GUIDE.md) identifies the evidence for each claim.
+## Results: test AUCPR
 
-## Research objective
+| Model | Paper S1 | Reconstruction S1, initial seed 42 | Paper S2 | Reconstruction combined S2, seed 42 |
+|---|---:|---:|---:|---:|
+| LR | 0.6971 | 0.796090 | 0.9236 | 0.798394 |
+| RF | 0.5395 | 0.678773 | 0.7176 | 0.675922 |
+| MLP | 0.6943 | 0.795566 | 0.9121 | 0.794132 |
 
-Reconstruct the graph-based association of a threat report with an APT group using FastRP embeddings and conventional classifiers. The target is a candidate `BaselineReport -[HAS_APT_GROUP]-> BaselineGroup` relationship. It is transductive relationship prediction, not classification of entirely unseen reports.
+Paper values are the authors' reported results, not measurements from this reconstruction. AUCPR is not accuracy. Graph coverage and feature differences prevent these descriptive comparisons from demonstrating a superior method. The initial S1 RF run differs slightly from the later seed-42 multi-seed RF run (0.678940); both records are retained.
 
-## Observed results
+### Five-seed results (mean ± sample standard deviation)
 
-| Model | Mean validation AUCPR | Test AUCPR | Training duration |
-|---|---:|---:|---:|
-| Logistic regression | 0.767759 | 0.796090 | 1.695 s |
-| Random forest | 0.721579 | 0.678773 | 16.509 s |
-| Multilayer perceptron | **0.771336** | 0.795566 | 14.339 s |
+| Model | S1 test AUCPR | Combined S2 test AUCPR |
+|---|---:|---:|
+| LR | 0.767325 ± 0.019879 | 0.767258 ± 0.020056 |
+| RF | 0.737121 ± 0.056053 | 0.741166 ± 0.058219 |
+| MLP | 0.742331 ± 0.054074 | 0.741319 ± 0.055812 |
 
-MLP has the highest mean validation score. LR's test advantage over MLP is only 0.000524. These scores are **GDS AUCPR, not accuracy**. Durations refer to training calls reported in saved summaries, not the complete workflow.
+Seeds: **42, 7, 21, 84, 123**. LR has the highest mean validation AUCPR in both scenarios. Enrichment does not produce a consistent improvement across models in these runs. Standard deviations are not confidence intervals.
 
-| Model | Paper Scenario 1 test AUCPR | Reconstruction test AUCPR | Descriptive difference |
-|---|---:|---:|---:|
-| Logistic regression | 0.6971 | 0.796090 | +0.098990 |
-| Random forest | 0.5395 | 0.678773 | +0.139273 |
-| MLP | 0.6943 | 0.795566 | +0.101266 |
+## Graph and implementation
 
-**These differences do not demonstrate an improved method.** Report coverage, features and some settings differ from the paper. Scenario 2's enriched results are outside this reconstruction's scope. See the [comparison interpretation](analysis/RESULTS.md).
+| Item | S1 | Combined S2 |
+|---|---:|---:|
+| Projected nodes | 58,842 | 131,348 |
+| Undirected projected relationship entries | 140,790 | 388,792 |
+| Report nodes | 743 | 743 |
+| Baseline report–group links | 1,121 | 1,121 |
 
-## Implementation overview
+S2 adds IOC transformations, SSL, WHOIS/ASN, scan observations, blocklist memberships, and Twitter associations. Projected relationship entries include both directions; they are not counts of unique source facts.
 
 ```mermaid
 flowchart TD
-    A[Existing extracted report evidence] --> B[Parsing and baseline graph preparation]
-    B --> C[Undirected GDS graph projection]
+    A[Baseline report and indicator graph] --> C[Scenario-specific GDS projection]
+    B[Six external enrichment categories] --> C
     C --> D[Target-link split and sampled negatives]
-    D --> E[FastRP: 128 dimensions]
-    E --> F[Hadamard report-group pair features]
-    F --> G[LR, RF and MLP pipelines]
-    G --> H[Validation and test AUCPR]
-    H --> I[Evidence export and reproducible audit]
+    D --> E[FastRP embeddings: 128 dimensions]
+    E --> F[Hadamard pair features]
+    F --> G[LR / RF / MLP]
+    G --> H[Seven-fold validation and held-out AUCPR]
+    H --> I[Five-seed evidence and comparison]
 ```
 
-### Data and graph coverage
+## Verify the submitted results
 
-| Item | Count | Evidence level |
-|---|---:|---|
-| Reports | 743 | Original session checks; row manifest not bundled |
-| Reports with group associations | 488 | Original session checks |
-| Reports without group associations | 255 | Original session checks |
-| Raw group names | 564 | Includes aliases; not 564 independently verified actors |
-| Indicator nodes | 57,535 | Original session checks |
-| Report–indicator relationships | 68,795 | Original session checks |
-| Report–group relationships | 1,121 | Original session checks |
-| Alias-context relationships | 479 | Original session checks; provenance review needed |
-| Total projected nodes | **58,842** | Exported graph metadata |
-| Projected relationships | **140,790** | Exported graph metadata, including both directions |
-
-The undirected projected relationship count corresponds to 70,395 stored relationships counted in the session. It must not be presented as 140,790 distinct source facts.
-
-## Quick verification (no database required)
-
-Python 3.10 or newer is sufficient for the audit and tests. No third-party package is required for these commands.
+Python 3.10+; no third-party packages needed for offline verification:
 
 ```powershell
- git clone https://github.com/Iqra2030/Reconstruction-of-APT-Scope.git
- cd Reconstruction-of-APT-Scope
- python src/audit_results.py
- python -m unittest discover -s tests -v
+git clone https://github.com/Iqra2030/Reconstruction-of-APT-Scope.git
+cd Reconstruction-of-APT-Scope
+python src/audit_results.py
+python src/audit_multiseed.py
+python -m unittest discover -s tests -v
 ```
 
-Expected audit outcome: checksum verification, agreement between three result summaries and catalogue metrics, graph-total verification, and candidate/feature consistency checks. `analysis/comparison.csv` and `analysis/RESULTS.md` are regenerated.
+The audits verify checksums and recompute tables from preserved metrics. They do not retrain models. For a training plan:
 
-## Code and evidence provenance
+```powershell
+python src/replay_multiseed.py
+```
 
-| Path | Role | Status |
-|---|---|---|
-| `evidence/original/` | Original 13 exported files, byte-preserved | Original run evidence |
-| `evidence/original/export_paper_s1_evidence.py` | Script used to export evidence | Original script; Windows path retained |
-| `src/audit_results.py` | Verifies evidence and generates comparison | New packaging utility, locally executed |
-| `src/replay_training.py` | Reconstructs native GDS training calls from metadata | New utility; live execution not validated here |
-| `src/export_graph_snapshot.py` | Read-only export of existing Baseline graph | New utility; live execution not validated here |
-| `tests/` | Integrity and replay-plan checks | Four tests pass locally |
-| `docs/` | Methods, audit, limitations and reviewer instructions | Derived documentation |
-| `diagrams/` | Proposed STIX extension methodology | Planned future work, not completed baseline |
+For training on an existing populated reconstruction database, follow [the prerequisites and execution instructions](docs/SCENARIO2.md).
 
-## What is not included
+## Scope and provenance
 
-The complete original preprocessing/import scripts, raw PDFs/IOC files, report manifest, database snapshot, trained model binaries, exact train/test pair memberships and prediction-level scores are unavailable in the supplied evidence. A model catalogue export cannot restore a trained model. The repository therefore separates **verification of saved results** from **rerunning training on an existing database**.
+The submitted evidence comes from experiments run in the original Windows environment. Newly packaged replay utilities have offline plan tests; they have not been executed against Neo4j in the packaging environment. The complete original preprocessing/import scripts, database dumps, model binaries, and exact train/test pair memberships are not included. A catalogue metadata JSON is not a restorable model binary.
 
-## Relationship to the proposed extension
+The authors' Go importer was inspected during the project. Our matching-restricted enrichment, composite SSL issuer representation, and embedding-only features differ from their implementation. The paper describes a timestamp feature that this reconstruction does not use. Historical Scenario 1 documents remain available and are explicitly scoped to that stage.
 
-The future study will test entity-only versus entity-plus-STIX-relationship features for report-level classification under campaign-aware evaluation. Its metric is macro F1. It has not been evaluated here, and its scores must not be compared directly with this link-prediction AUCPR. See [future work](docs/FUTURE_WORK.md).
+## Base paper
 
-## Attribution
+B. Gulbay and M. Demirci, “APT-scope: A novel framework to predict advanced persistent threat groups from enriched heterogeneous information network of cyber threat intelligence,” *Engineering Science and Technology, an International Journal*, 57, 101791, 2024. [DOI](https://doi.org/10.1016/j.jestch.2024.101791).
 
-B. Gulbay and M. Demirci, “APT-scope: A novel framework to predict advanced persistent threat groups from enriched heterogeneous information network of cyber threat intelligence,” *Engineering Science and Technology, an International Journal*, vol. 57, 101791, 2024. https://doi.org/10.1016/j.jestch.2024.101791
-
-**Disclaimer:** This reconstruction does not claim authorship of APT-Scope or redistribute its report corpus. Third-party data/code retain their original terms.
+Third-party source code and datasets retain their original terms. Raw threat records, credentials, and database volumes are not published here.

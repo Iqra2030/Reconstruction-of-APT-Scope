@@ -1,0 +1,184 @@
+{
+  "modelInfo": {
+    "modelName": "ms_20261125_102646_s1_rf_84_model",
+    "modelType": "LinkPrediction",
+    "metrics": {
+      "AUCPR": {
+        "test": 0.7097377669636199,
+        "validation": {
+          "min": 0.61595918034338,
+          "max": 0.8324206515819768,
+          "avg": 0.7058369242682344
+        },
+        "outerTrain": 0.8586686452407573,
+        "train": {
+          "min": 0.7899093549887896,
+          "max": 0.9293753940425242,
+          "avg": 0.8635604481047962
+        }
+      }
+    },
+    "pipeline": {
+      "nodePropertySteps": [
+        {
+          "name": "gds.fastRP.mutate",
+          "config": {
+            "randomSeed": 84,
+            "contextRelationshipTypes": [
+              "HAS_IOC",
+              "KNOWN_AS"
+            ],
+            "mutateProperty": "multiseedEmbedding",
+            "concurrency": 1,
+            "nodeSelfInfluence": 0.0,
+            "iterationWeights": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "normalizationStrength": 0.0,
+            "embeddingDimension": 128,
+            "contextNodeLabels": [
+              "BaselineIoC"
+            ]
+          }
+        }
+      ],
+      "featureSteps": [
+        {
+          "name": "HADAMARD",
+          "config": {
+            "nodeProperties": [
+              "multiseedEmbedding"
+            ]
+          }
+        }
+      ]
+    },
+    "bestParameters": {
+      "maxDepth": 2147483647,
+      "criterion": "GINI",
+      "minSplitSize": 2,
+      "minLeafSize": 1,
+      "numberOfSamplesRatio": 1.0,
+      "methodName": "RandomForest",
+      "numberOfDecisionTrees": 100
+    },
+    "nodePropertySteps": [
+      {
+        "name": "gds.fastRP.mutate",
+        "config": {
+          "randomSeed": 84,
+          "contextRelationshipTypes": [
+            "HAS_IOC",
+            "KNOWN_AS"
+          ],
+          "mutateProperty": "multiseedEmbedding",
+          "concurrency": 1,
+          "nodeSelfInfluence": 0.0,
+          "iterationWeights": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "normalizationStrength": 0.0,
+          "embeddingDimension": 128,
+          "contextNodeLabels": [
+            "BaselineIoC"
+          ]
+        }
+      }
+    ],
+    "featureSteps": [
+      {
+        "name": "HADAMARD",
+        "config": {
+          "nodeProperties": [
+            "multiseedEmbedding"
+          ]
+        }
+      }
+    ]
+  },
+  "modelSelectionStats": {
+    "bestTrial": 1,
+    "bestParameters": {
+      "maxDepth": 2147483647,
+      "criterion": "GINI",
+      "minSplitSize": 2,
+      "minLeafSize": 1,
+      "numberOfSamplesRatio": 1.0,
+      "methodName": "RandomForest",
+      "numberOfDecisionTrees": 100
+    },
+    "modelCandidates": [
+      {
+        "metrics": {
+          "AUCPR": {
+            "validation": {
+              "min": 0.61595918034338,
+              "max": 0.8324206515819768,
+              "avg": 0.7058369242682344
+            },
+            "train": {
+              "min": 0.7899093549887896,
+              "max": 0.9293753940425242,
+              "avg": 0.8635604481047962
+            }
+          }
+        },
+        "parameters": {
+          "maxDepth": 2147483647,
+          "criterion": "GINI",
+          "minSplitSize": 2,
+          "minLeafSize": 1,
+          "numberOfSamplesRatio": 1.0,
+          "methodName": "RandomForest",
+          "numberOfDecisionTrees": 100
+        }
+      }
+    ]
+  },
+  "trainMillis": 7789,
+  "requestedConfiguration": {
+    "pipeline": "ms_20261125_102646_s1_rf_84",
+    "modelName": "ms_20261125_102646_s1_rf_84_model",
+    "sourceNodeLabel": "BaselineReport",
+    "targetNodeLabel": "BaselineGroup",
+    "targetRelationshipType": "HAS_APT_GROUP",
+    "metrics": [
+      "AUCPR"
+    ],
+    "randomSeed": 84,
+    "concurrency": 1
+  },
+  "embeddingConfiguration": {
+    "mutateProperty": "multiseedEmbedding",
+    "embeddingDimension": 128,
+    "iterationWeights": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "normalizationStrength": 0.0,
+    "nodeSelfInfluence": 0.0,
+    "randomSeed": 84,
+    "concurrency": 1,
+    "contextNodeLabels": [
+      "BaselineIoC"
+    ],
+    "contextRelationshipTypes": [
+      "HAS_IOC",
+      "KNOWN_AS"
+    ]
+  },
+  "splitConfiguration": {
+    "testFraction": 0.2,
+    "trainFraction": 0.25,
+    "validationFolds": 7,
+    "negativeSamplingRatio": 1.0
+  },
+  "memoryEstimate": {
+    "requiredMemory": "[2083 KiB ... 7903 KiB]"
+  }
+}

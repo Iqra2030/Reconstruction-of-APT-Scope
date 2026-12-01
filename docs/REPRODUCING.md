@@ -1,3 +1,5 @@
+> Historical Scenario 1 documentation. For the completed enriched Scenario 2 and five-seed experiments, see [Scenario 2](SCENARIO2.md) and [current results](../analysis/SCENARIO_COMPARISON.md).
+
 # Verification and reproduction steps
 
 ## A. Verify the archived results on any computer

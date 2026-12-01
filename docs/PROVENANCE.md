@@ -1,3 +1,5 @@
+> Historical Scenario 1 documentation. For the completed enriched Scenario 2 and five-seed experiments, see [Scenario 2](SCENARIO2.md) and [current results](../analysis/SCENARIO_COMPARISON.md).
+
 # Artifact provenance
 
 - Source evidence: user-supplied `paper-s1-v2-evidence-20261118-020357.zip`.

@@ -1,0 +1,202 @@
+{
+  "modelInfo": {
+    "modelName": "ms_20261125_102646_s1_mlp_123_model",
+    "modelType": "LinkPrediction",
+    "metrics": {
+      "AUCPR": {
+        "test": 0.75,
+        "validation": {
+          "min": 0.75,
+          "max": 0.75,
+          "avg": 0.75
+        },
+        "outerTrain": 0.75,
+        "train": {
+          "min": 0.75,
+          "max": 0.75,
+          "avg": 0.75
+        }
+      }
+    },
+    "pipeline": {
+      "nodePropertySteps": [
+        {
+          "name": "gds.fastRP.mutate",
+          "config": {
+            "randomSeed": 123,
+            "contextRelationshipTypes": [
+              "HAS_IOC",
+              "KNOWN_AS"
+            ],
+            "mutateProperty": "multiseedEmbedding",
+            "concurrency": 1,
+            "nodeSelfInfluence": 0.0,
+            "iterationWeights": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "normalizationStrength": 0.0,
+            "embeddingDimension": 128,
+            "contextNodeLabels": [
+              "BaselineIoC"
+            ]
+          }
+        }
+      ],
+      "featureSteps": [
+        {
+          "name": "HADAMARD",
+          "config": {
+            "nodeProperties": [
+              "multiseedEmbedding"
+            ]
+          }
+        }
+      ]
+    },
+    "bestParameters": {
+      "minEpochs": 1,
+      "maxEpochs": 100,
+      "focusWeight": 0.0,
+      "patience": 1,
+      "tolerance": 0.001,
+      "learningRate": 0.001,
+      "hiddenLayerSizes": [
+        100
+      ],
+      "batchSize": 100,
+      "penalty": 0.0,
+      "methodName": "MultilayerPerceptron",
+      "classWeights": []
+    },
+    "nodePropertySteps": [
+      {
+        "name": "gds.fastRP.mutate",
+        "config": {
+          "randomSeed": 123,
+          "contextRelationshipTypes": [
+            "HAS_IOC",
+            "KNOWN_AS"
+          ],
+          "mutateProperty": "multiseedEmbedding",
+          "concurrency": 1,
+          "nodeSelfInfluence": 0.0,
+          "iterationWeights": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "normalizationStrength": 0.0,
+          "embeddingDimension": 128,
+          "contextNodeLabels": [
+            "BaselineIoC"
+          ]
+        }
+      }
+    ],
+    "featureSteps": [
+      {
+        "name": "HADAMARD",
+        "config": {
+          "nodeProperties": [
+            "multiseedEmbedding"
+          ]
+        }
+      }
+    ]
+  },
+  "modelSelectionStats": {
+    "bestTrial": 1,
+    "bestParameters": {
+      "minEpochs": 1,
+      "maxEpochs": 100,
+      "focusWeight": 0.0,
+      "patience": 1,
+      "tolerance": 0.001,
+      "learningRate": 0.001,
+      "hiddenLayerSizes": [
+        100
+      ],
+      "batchSize": 100,
+      "penalty": 0.0,
+      "methodName": "MultilayerPerceptron",
+      "classWeights": []
+    },
+    "modelCandidates": [
+      {
+        "metrics": {
+          "AUCPR": {
+            "validation": {
+              "min": 0.75,
+              "max": 0.75,
+              "avg": 0.75
+            },
+            "train": {
+              "min": 0.75,
+              "max": 0.75,
+              "avg": 0.75
+            }
+          }
+        },
+        "parameters": {
+          "minEpochs": 1,
+          "maxEpochs": 100,
+          "focusWeight": 0.0,
+          "patience": 1,
+          "tolerance": 0.001,
+          "learningRate": 0.001,
+          "hiddenLayerSizes": [
+            100
+          ],
+          "batchSize": 100,
+          "penalty": 0.0,
+          "methodName": "MultilayerPerceptron",
+          "classWeights": []
+        }
+      }
+    ]
+  },
+  "trainMillis": 708,
+  "requestedConfiguration": {
+    "pipeline": "ms_20261125_102646_s1_mlp_123",
+    "modelName": "ms_20261125_102646_s1_mlp_123_model",
+    "sourceNodeLabel": "BaselineReport",
+    "targetNodeLabel": "BaselineGroup",
+    "targetRelationshipType": "HAS_APT_GROUP",
+    "metrics": [
+      "AUCPR"
+    ],
+    "randomSeed": 123,
+    "concurrency": 1
+  },
+  "embeddingConfiguration": {
+    "mutateProperty": "multiseedEmbedding",
+    "embeddingDimension": 128,
+    "iterationWeights": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "normalizationStrength": 0.0,
+    "nodeSelfInfluence": 0.0,
+    "randomSeed": 123,
+    "concurrency": 1,
+    "contextNodeLabels": [
+      "BaselineIoC"
+    ],
+    "contextRelationshipTypes": [
+      "HAS_IOC",
+      "KNOWN_AS"
+    ]
+  },
+  "splitConfiguration": {
+    "testFraction": 0.2,
+    "trainFraction": 0.25,
+    "validationFolds": 7,
+    "negativeSamplingRatio": 1.0
+  },
+  "memoryEstimate": {
+    "requiredMemory": "2083 KiB"
+  }
+}

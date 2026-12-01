@@ -1,0 +1,193 @@
+{
+  "modelInfo": {
+    "modelName": "ms_20261125_102646_s1_lr_123_model",
+    "modelType": "LinkPrediction",
+    "metrics": {
+      "AUCPR": {
+        "test": 0.7412344151535779,
+        "validation": {
+          "min": 0.719551219326525,
+          "max": 0.8076375047604242,
+          "avg": 0.774165052455079
+        },
+        "outerTrain": 0.7813252552556643,
+        "train": {
+          "min": 0.7775457979125312,
+          "max": 0.7899363981376796,
+          "avg": 0.782973166740954
+        }
+      }
+    },
+    "pipeline": {
+      "nodePropertySteps": [
+        {
+          "name": "gds.fastRP.mutate",
+          "config": {
+            "randomSeed": 123,
+            "contextRelationshipTypes": [
+              "HAS_IOC",
+              "KNOWN_AS"
+            ],
+            "mutateProperty": "multiseedEmbedding",
+            "concurrency": 1,
+            "nodeSelfInfluence": 0.0,
+            "iterationWeights": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "normalizationStrength": 0.0,
+            "embeddingDimension": 128,
+            "contextNodeLabels": [
+              "BaselineIoC"
+            ]
+          }
+        }
+      ],
+      "featureSteps": [
+        {
+          "name": "HADAMARD",
+          "config": {
+            "nodeProperties": [
+              "multiseedEmbedding"
+            ]
+          }
+        }
+      ]
+    },
+    "bestParameters": {
+      "minEpochs": 1,
+      "maxEpochs": 100,
+      "focusWeight": 0.0,
+      "patience": 1,
+      "tolerance": 0.001,
+      "learningRate": 0.001,
+      "batchSize": 100,
+      "penalty": 0.0,
+      "methodName": "LogisticRegression",
+      "classWeights": []
+    },
+    "nodePropertySteps": [
+      {
+        "name": "gds.fastRP.mutate",
+        "config": {
+          "randomSeed": 123,
+          "contextRelationshipTypes": [
+            "HAS_IOC",
+            "KNOWN_AS"
+          ],
+          "mutateProperty": "multiseedEmbedding",
+          "concurrency": 1,
+          "nodeSelfInfluence": 0.0,
+          "iterationWeights": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "normalizationStrength": 0.0,
+          "embeddingDimension": 128,
+          "contextNodeLabels": [
+            "BaselineIoC"
+          ]
+        }
+      }
+    ],
+    "featureSteps": [
+      {
+        "name": "HADAMARD",
+        "config": {
+          "nodeProperties": [
+            "multiseedEmbedding"
+          ]
+        }
+      }
+    ]
+  },
+  "modelSelectionStats": {
+    "bestTrial": 1,
+    "bestParameters": {
+      "minEpochs": 1,
+      "maxEpochs": 100,
+      "focusWeight": 0.0,
+      "patience": 1,
+      "tolerance": 0.001,
+      "learningRate": 0.001,
+      "batchSize": 100,
+      "penalty": 0.0,
+      "methodName": "LogisticRegression",
+      "classWeights": []
+    },
+    "modelCandidates": [
+      {
+        "metrics": {
+          "AUCPR": {
+            "validation": {
+              "min": 0.719551219326525,
+              "max": 0.8076375047604242,
+              "avg": 0.774165052455079
+            },
+            "train": {
+              "min": 0.7775457979125312,
+              "max": 0.7899363981376796,
+              "avg": 0.782973166740954
+            }
+          }
+        },
+        "parameters": {
+          "minEpochs": 1,
+          "maxEpochs": 100,
+          "focusWeight": 0.0,
+          "patience": 1,
+          "tolerance": 0.001,
+          "learningRate": 0.001,
+          "batchSize": 100,
+          "penalty": 0.0,
+          "methodName": "LogisticRegression",
+          "classWeights": []
+        }
+      }
+    ]
+  },
+  "trainMillis": 366,
+  "requestedConfiguration": {
+    "pipeline": "ms_20261125_102646_s1_lr_123",
+    "modelName": "ms_20261125_102646_s1_lr_123_model",
+    "sourceNodeLabel": "BaselineReport",
+    "targetNodeLabel": "BaselineGroup",
+    "targetRelationshipType": "HAS_APT_GROUP",
+    "metrics": [
+      "AUCPR"
+    ],
+    "randomSeed": 123,
+    "concurrency": 1
+  },
+  "embeddingConfiguration": {
+    "mutateProperty": "multiseedEmbedding",
+    "embeddingDimension": 128,
+    "iterationWeights": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "normalizationStrength": 0.0,
+    "nodeSelfInfluence": 0.0,
+    "randomSeed": 123,
+    "concurrency": 1,
+    "contextNodeLabels": [
+      "BaselineIoC"
+    ],
+    "contextRelationshipTypes": [
+      "HAS_IOC",
+      "KNOWN_AS"
+    ]
+  },
+  "splitConfiguration": {
+    "testFraction": 0.2,
+    "trainFraction": 0.25,
+    "validationFolds": 7,
+    "negativeSamplingRatio": 1.0
+  },
+  "memoryEstimate": {
+    "requiredMemory": "[2083 KiB ... 2254 KiB]"
+  }
+}

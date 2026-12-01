@@ -1,0 +1,115 @@
+{
+  "seeds": [
+    42,
+    7,
+    21,
+    84,
+    123
+  ],
+  "scenarios": {
+    "s1": {
+      "graph": "apt_s1_multiseed_graph_v1",
+      "labels": [
+        "BaselineIoC"
+      ],
+      "relationships": [
+        "HAS_IOC",
+        "KNOWN_AS"
+      ],
+      "nodes": 58842,
+      "edges": 140790
+    },
+    "s2_combined": {
+      "graph": "apt_s2_combined_graph_v1",
+      "labels": [
+        "BaselineIoC",
+        "S2ExternalIoC",
+        "S2SslCertificate",
+        "S2SslIssuer",
+        "S2SslPort",
+        "S2WhoisRecord",
+        "S2Asn",
+        "S2ScanRecord",
+        "S2ScanPort",
+        "S2ListSource",
+        "S2Tweet",
+        "S2TwitterUser"
+      ],
+      "relationships": [
+        "HAS_IOC",
+        "KNOWN_AS",
+        "S2_RESOLVES",
+        "S2_HAS_SUBDOMAIN",
+        "S2_BELONGS_TO",
+        "S2_PROTECTED",
+        "S2_ISSUE",
+        "S2_SERVE",
+        "S2_LOOKUP",
+        "S2_COVER",
+        "S2_HAS_SCAN_RESULT",
+        "S2_HAS_PORT",
+        "S2_LISTED_IN",
+        "S2_POSTED_IN",
+        "S2_POSTED"
+      ],
+      "nodes": 131348,
+      "edges": 388792
+    }
+  },
+  "split": {
+    "testFraction": 0.2,
+    "trainFraction": 0.25,
+    "validationFolds": 7,
+    "negativeSamplingRatio": 1.0
+  },
+  "candidates": {
+    "lr": [
+      "gds.beta.pipeline.linkPrediction.addLogisticRegression",
+      {
+        "minEpochs": 1,
+        "maxEpochs": 100,
+        "patience": 1,
+        "tolerance": 0.001,
+        "learningRate": 0.001,
+        "batchSize": 100,
+        "penalty": 0.0
+      }
+    ],
+    "rf": [
+      "gds.beta.pipeline.linkPrediction.addRandomForest",
+      {
+        "numberOfDecisionTrees": 100,
+        "maxDepth": 2147483647,
+        "criterion": "GINI",
+        "minSplitSize": 2,
+        "minLeafSize": 1,
+        "numberOfSamplesRatio": 1.0
+      }
+    ],
+    "mlp": [
+      "gds.alpha.pipeline.linkPrediction.addMLP",
+      {
+        "minEpochs": 1,
+        "maxEpochs": 100,
+        "patience": 1,
+        "tolerance": 0.001,
+        "learningRate": 0.001,
+        "batchSize": 100,
+        "penalty": 0.0,
+        "hiddenLayerSizes": [
+          100
+        ]
+      }
+    ]
+  },
+  "metric": "GDS AUCPR",
+  "concurrency": 1,
+  "selection_rule": "Highest mean validation AUCPR across all five seeds.",
+  "limitations": [
+    "Same seed across graphs does not guarantee identical evaluation pairs.",
+    "Seed varies both FastRP and pipeline training; their effects are not isolated.",
+    "Five-seed variability is not a confidence interval.",
+    "Existing seed-42 test results were already inspected.",
+    "Model binaries are not exported."
+  ]
+}

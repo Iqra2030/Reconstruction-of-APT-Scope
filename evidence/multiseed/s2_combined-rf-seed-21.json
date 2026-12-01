@@ -1,0 +1,256 @@
+{
+  "modelInfo": {
+    "modelName": "ms_20261125_102646_s2_combined_rf_21_model",
+    "modelType": "LinkPrediction",
+    "metrics": {
+      "AUCPR": {
+        "test": 0.8063813198980536,
+        "validation": {
+          "min": 0.5980177390759335,
+          "max": 0.832417935458211,
+          "avg": 0.7338710324617609
+        },
+        "outerTrain": 0.9560170645772427,
+        "train": {
+          "min": 0.9351483419491469,
+          "max": 0.9787194868173724,
+          "avg": 0.9618665579585626
+        }
+      }
+    },
+    "pipeline": {
+      "nodePropertySteps": [
+        {
+          "name": "gds.fastRP.mutate",
+          "config": {
+            "randomSeed": 21,
+            "contextRelationshipTypes": [
+              "HAS_IOC",
+              "KNOWN_AS",
+              "S2_RESOLVES",
+              "S2_HAS_SUBDOMAIN",
+              "S2_BELONGS_TO",
+              "S2_PROTECTED",
+              "S2_ISSUE",
+              "S2_SERVE",
+              "S2_LOOKUP",
+              "S2_COVER",
+              "S2_HAS_SCAN_RESULT",
+              "S2_HAS_PORT",
+              "S2_LISTED_IN",
+              "S2_POSTED_IN",
+              "S2_POSTED"
+            ],
+            "mutateProperty": "multiseedEmbedding",
+            "concurrency": 1,
+            "nodeSelfInfluence": 0.0,
+            "iterationWeights": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "normalizationStrength": 0.0,
+            "embeddingDimension": 128,
+            "contextNodeLabels": [
+              "BaselineIoC",
+              "S2ExternalIoC",
+              "S2SslCertificate",
+              "S2SslIssuer",
+              "S2SslPort",
+              "S2WhoisRecord",
+              "S2Asn",
+              "S2ScanRecord",
+              "S2ScanPort",
+              "S2ListSource",
+              "S2Tweet",
+              "S2TwitterUser"
+            ]
+          }
+        }
+      ],
+      "featureSteps": [
+        {
+          "name": "HADAMARD",
+          "config": {
+            "nodeProperties": [
+              "multiseedEmbedding"
+            ]
+          }
+        }
+      ]
+    },
+    "bestParameters": {
+      "maxDepth": 2147483647,
+      "criterion": "GINI",
+      "minSplitSize": 2,
+      "minLeafSize": 1,
+      "numberOfSamplesRatio": 1.0,
+      "methodName": "RandomForest",
+      "numberOfDecisionTrees": 100
+    },
+    "nodePropertySteps": [
+      {
+        "name": "gds.fastRP.mutate",
+        "config": {
+          "randomSeed": 21,
+          "contextRelationshipTypes": [
+            "HAS_IOC",
+            "KNOWN_AS",
+            "S2_RESOLVES",
+            "S2_HAS_SUBDOMAIN",
+            "S2_BELONGS_TO",
+            "S2_PROTECTED",
+            "S2_ISSUE",
+            "S2_SERVE",
+            "S2_LOOKUP",
+            "S2_COVER",
+            "S2_HAS_SCAN_RESULT",
+            "S2_HAS_PORT",
+            "S2_LISTED_IN",
+            "S2_POSTED_IN",
+            "S2_POSTED"
+          ],
+          "mutateProperty": "multiseedEmbedding",
+          "concurrency": 1,
+          "nodeSelfInfluence": 0.0,
+          "iterationWeights": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "normalizationStrength": 0.0,
+          "embeddingDimension": 128,
+          "contextNodeLabels": [
+            "BaselineIoC",
+            "S2ExternalIoC",
+            "S2SslCertificate",
+            "S2SslIssuer",
+            "S2SslPort",
+            "S2WhoisRecord",
+            "S2Asn",
+            "S2ScanRecord",
+            "S2ScanPort",
+            "S2ListSource",
+            "S2Tweet",
+            "S2TwitterUser"
+          ]
+        }
+      }
+    ],
+    "featureSteps": [
+      {
+        "name": "HADAMARD",
+        "config": {
+          "nodeProperties": [
+            "multiseedEmbedding"
+          ]
+        }
+      }
+    ]
+  },
+  "modelSelectionStats": {
+    "bestTrial": 1,
+    "bestParameters": {
+      "maxDepth": 2147483647,
+      "criterion": "GINI",
+      "minSplitSize": 2,
+      "minLeafSize": 1,
+      "numberOfSamplesRatio": 1.0,
+      "methodName": "RandomForest",
+      "numberOfDecisionTrees": 100
+    },
+    "modelCandidates": [
+      {
+        "metrics": {
+          "AUCPR": {
+            "validation": {
+              "min": 0.5980177390759335,
+              "max": 0.832417935458211,
+              "avg": 0.7338710324617609
+            },
+            "train": {
+              "min": 0.9351483419491469,
+              "max": 0.9787194868173724,
+              "avg": 0.9618665579585626
+            }
+          }
+        },
+        "parameters": {
+          "maxDepth": 2147483647,
+          "criterion": "GINI",
+          "minSplitSize": 2,
+          "minLeafSize": 1,
+          "numberOfSamplesRatio": 1.0,
+          "methodName": "RandomForest",
+          "numberOfDecisionTrees": 100
+        }
+      }
+    ]
+  },
+  "trainMillis": 8934,
+  "requestedConfiguration": {
+    "pipeline": "ms_20261125_102646_s2_combined_rf_21",
+    "modelName": "ms_20261125_102646_s2_combined_rf_21_model",
+    "sourceNodeLabel": "BaselineReport",
+    "targetNodeLabel": "BaselineGroup",
+    "targetRelationshipType": "HAS_APT_GROUP",
+    "metrics": [
+      "AUCPR"
+    ],
+    "randomSeed": 21,
+    "concurrency": 1
+  },
+  "embeddingConfiguration": {
+    "mutateProperty": "multiseedEmbedding",
+    "embeddingDimension": 128,
+    "iterationWeights": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "normalizationStrength": 0.0,
+    "nodeSelfInfluence": 0.0,
+    "randomSeed": 21,
+    "concurrency": 1,
+    "contextNodeLabels": [
+      "BaselineIoC",
+      "S2ExternalIoC",
+      "S2SslCertificate",
+      "S2SslIssuer",
+      "S2SslPort",
+      "S2WhoisRecord",
+      "S2Asn",
+      "S2ScanRecord",
+      "S2ScanPort",
+      "S2ListSource",
+      "S2Tweet",
+      "S2TwitterUser"
+    ],
+    "contextRelationshipTypes": [
+      "HAS_IOC",
+      "KNOWN_AS",
+      "S2_RESOLVES",
+      "S2_HAS_SUBDOMAIN",
+      "S2_BELONGS_TO",
+      "S2_PROTECTED",
+      "S2_ISSUE",
+      "S2_SERVE",
+      "S2_LOOKUP",
+      "S2_COVER",
+      "S2_HAS_SCAN_RESULT",
+      "S2_HAS_PORT",
+      "S2_LISTED_IN",
+      "S2_POSTED_IN",
+      "S2_POSTED"
+    ]
+  },
+  "splitConfiguration": {
+    "testFraction": 0.2,
+    "trainFraction": 0.25,
+    "validationFolds": 7,
+    "negativeSamplingRatio": 1.0
+  },
+  "memoryEstimate": {
+    "requiredMemory": "[2083 KiB ... 7903 KiB]"
+  }
+}

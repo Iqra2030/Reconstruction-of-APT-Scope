@@ -1,0 +1,202 @@
+{
+  "modelInfo": {
+    "modelName": "ms_20261125_102646_s1_mlp_21_model",
+    "modelType": "LinkPrediction",
+    "metrics": {
+      "AUCPR": {
+        "test": 0.6515046597310338,
+        "validation": {
+          "min": 0.5547804831103615,
+          "max": 0.7001024695150355,
+          "avg": 0.6128213592576529
+        },
+        "outerTrain": 0.6280441686861049,
+        "train": {
+          "min": 0.6191525142502868,
+          "max": 0.6826628589984044,
+          "avg": 0.6384450972460582
+        }
+      }
+    },
+    "pipeline": {
+      "nodePropertySteps": [
+        {
+          "name": "gds.fastRP.mutate",
+          "config": {
+            "randomSeed": 21,
+            "contextRelationshipTypes": [
+              "HAS_IOC",
+              "KNOWN_AS"
+            ],
+            "mutateProperty": "multiseedEmbedding",
+            "concurrency": 1,
+            "nodeSelfInfluence": 0.0,
+            "iterationWeights": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "normalizationStrength": 0.0,
+            "embeddingDimension": 128,
+            "contextNodeLabels": [
+              "BaselineIoC"
+            ]
+          }
+        }
+      ],
+      "featureSteps": [
+        {
+          "name": "HADAMARD",
+          "config": {
+            "nodeProperties": [
+              "multiseedEmbedding"
+            ]
+          }
+        }
+      ]
+    },
+    "bestParameters": {
+      "minEpochs": 1,
+      "maxEpochs": 100,
+      "focusWeight": 0.0,
+      "patience": 1,
+      "tolerance": 0.001,
+      "learningRate": 0.001,
+      "hiddenLayerSizes": [
+        100
+      ],
+      "batchSize": 100,
+      "penalty": 0.0,
+      "methodName": "MultilayerPerceptron",
+      "classWeights": []
+    },
+    "nodePropertySteps": [
+      {
+        "name": "gds.fastRP.mutate",
+        "config": {
+          "randomSeed": 21,
+          "contextRelationshipTypes": [
+            "HAS_IOC",
+            "KNOWN_AS"
+          ],
+          "mutateProperty": "multiseedEmbedding",
+          "concurrency": 1,
+          "nodeSelfInfluence": 0.0,
+          "iterationWeights": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "normalizationStrength": 0.0,
+          "embeddingDimension": 128,
+          "contextNodeLabels": [
+            "BaselineIoC"
+          ]
+        }
+      }
+    ],
+    "featureSteps": [
+      {
+        "name": "HADAMARD",
+        "config": {
+          "nodeProperties": [
+            "multiseedEmbedding"
+          ]
+        }
+      }
+    ]
+  },
+  "modelSelectionStats": {
+    "bestTrial": 1,
+    "bestParameters": {
+      "minEpochs": 1,
+      "maxEpochs": 100,
+      "focusWeight": 0.0,
+      "patience": 1,
+      "tolerance": 0.001,
+      "learningRate": 0.001,
+      "hiddenLayerSizes": [
+        100
+      ],
+      "batchSize": 100,
+      "penalty": 0.0,
+      "methodName": "MultilayerPerceptron",
+      "classWeights": []
+    },
+    "modelCandidates": [
+      {
+        "metrics": {
+          "AUCPR": {
+            "validation": {
+              "min": 0.5547804831103615,
+              "max": 0.7001024695150355,
+              "avg": 0.6128213592576529
+            },
+            "train": {
+              "min": 0.6191525142502868,
+              "max": 0.6826628589984044,
+              "avg": 0.6384450972460582
+            }
+          }
+        },
+        "parameters": {
+          "minEpochs": 1,
+          "maxEpochs": 100,
+          "focusWeight": 0.0,
+          "patience": 1,
+          "tolerance": 0.001,
+          "learningRate": 0.001,
+          "hiddenLayerSizes": [
+            100
+          ],
+          "batchSize": 100,
+          "penalty": 0.0,
+          "methodName": "MultilayerPerceptron",
+          "classWeights": []
+        }
+      }
+    ]
+  },
+  "trainMillis": 1108,
+  "requestedConfiguration": {
+    "pipeline": "ms_20261125_102646_s1_mlp_21",
+    "modelName": "ms_20261125_102646_s1_mlp_21_model",
+    "sourceNodeLabel": "BaselineReport",
+    "targetNodeLabel": "BaselineGroup",
+    "targetRelationshipType": "HAS_APT_GROUP",
+    "metrics": [
+      "AUCPR"
+    ],
+    "randomSeed": 21,
+    "concurrency": 1
+  },
+  "embeddingConfiguration": {
+    "mutateProperty": "multiseedEmbedding",
+    "embeddingDimension": 128,
+    "iterationWeights": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "normalizationStrength": 0.0,
+    "nodeSelfInfluence": 0.0,
+    "randomSeed": 21,
+    "concurrency": 1,
+    "contextNodeLabels": [
+      "BaselineIoC"
+    ],
+    "contextRelationshipTypes": [
+      "HAS_IOC",
+      "KNOWN_AS"
+    ]
+  },
+  "splitConfiguration": {
+    "testFraction": 0.2,
+    "trainFraction": 0.25,
+    "validationFolds": 7,
+    "negativeSamplingRatio": 1.0
+  },
+  "memoryEstimate": {
+    "requiredMemory": "2083 KiB"
+  }
+}
