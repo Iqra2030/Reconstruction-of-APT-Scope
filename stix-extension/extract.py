@@ -17,7 +17,8 @@ PATTERNS={
     "file":r"\b(?:[a-fA-F0-9]{64}|[a-fA-F0-9]{40}|[a-fA-F0-9]{32})\b",
     "domain-name":r"\b(?:[a-z0-9](?:[a-z0-9-]{0,62})\.)+(?:com|net|org|io|ru|cn|info|xyz|co|gov|edu|biz|top)\b",
 }
-NEGATION=re.compile(r"\b(?:not|never|may|might|could|possibly|suspected|potentially|hypothetical|example|unrelated)\b",re.I)
+NEGATION=re.compile(r"\b(?:not|never|may|might|could|possibly|suspected|potentially|hypothetical|unrelated)\b",re.I)
+ILLUSTRATIVE=re.compile(r"\b(?:for example|example of|example (?:domain|address|indicator|value)|e\.g\.)\b",re.I)
 ATTRIBUTION=re.compile(r"\b(?:attribut\w*|threat actor|actor group|responsible for|linked to the group)\b",re.I)
 RULES=[
     ("malware", "uses", "attack-pattern", r"\s+(?:uses?|used|implements?|implemented)\s+"),
@@ -42,7 +43,7 @@ def extract(pages, techniques, software, aliases):
         # Preserve original page and offsets; do not split at dots inside technical identifiers.
         for m in re.finditer(r".+?(?:[.!?](?=\s+[A-Z]|\s*$)|$)",page["text"].replace("\n"," "),re.M):
             raw=m.group()
-            if ATTRIBUTION.search(raw) or NEGATION.search(raw): continue
+            if ATTRIBUTION.search(raw) or NEGATION.search(raw) or ILLUSTRATIVE.search(raw): continue
             if re.match(r"\s*(?:references|bibliography)\s*$",raw,re.I): break
             text=mask.sub(lambda x:" "*len(x.group()),raw) if mask else raw
             mentions=[]
@@ -91,9 +92,11 @@ def extract(pages, techniques, software, aliases):
     objects=list(nodes.values())+list(edges.values())
     bundle=json.loads(stix2.Bundle(objects=objects).serialize())
     # Strict parse and check all relationship endpoints are report-local.
-    parsed=stix2.parse(bundle,allow_custom=False)
-    ids={o.id for o in parsed.objects}
-    for o in parsed.objects:
+    # Empty STIX 2.1 bundles omit the optional objects property.
+    # Do not run auto-detection on an empty bundle (stix2 3.0.2 bug).
+    parsed_objects=stix2.parse(bundle,allow_custom=False,version="2.1").objects if objects else []
+    ids={o.id for o in parsed_objects}
+    for o in parsed_objects:
         if o.type=="relationship" and not {o.source_ref,o.target_ref}<=ids: raise ValueError("Dangling edge")
     e1,e2,links={},{},{}
     def feat(name,value,refs):
