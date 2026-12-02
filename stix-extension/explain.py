@@ -46,7 +46,7 @@ def run(data,out):
         values=np.asarray(sv.values)
         if values.shape!=(1,len(names),len(fitted["labels"])): raise ValueError(f"Unexpected SHAP shape {values.shape}")
         v=values[0,:,k]
-        objects={o["id"]:o for o in r["bundle"]["objects"]}
+        objects={o["id"]:o for o in r["bundle"].get("objects", [])}
         items=[]
         for j in np.argsort(-np.abs(v),kind="stable")[:5]:
             name=str(names[j])
